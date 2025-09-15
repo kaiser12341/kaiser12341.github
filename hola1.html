@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="sty.css">
+    <title>Proyecto Personal</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="bio.html">Biografía</a>
+        <a href="hol1.html">Metas y sueños</a>
+        <a href="hol2.html">Momentos importantes</a>
+        <a href="hol3.html">Cultura actual</a>
+        <a href="gala.html">gala</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="futuro">
+<img src="yooo.jpeg" width="300px">
+      </div>
+
+      <br><br>
+
+      <div class="carta">
+        <a href="carta.html">Carta al yo del futuro</a>
+      </div>
+
+      <div id="contador"></div>
+    </main>
+
+    <footer>
+      <div class="footer">
+        <p>© Kevin Daniel Matias Dionisio</p>
+      </div>
+    </footer>
+
+    <!-- Script del contador -->
+    <script>
+      // Fecha objetivo (Año Nuevo 2026)
+      const fechaObjetivo = new Date("Jan 1, 2026 00:00:00").getTime();
+
+      // Actualiza el contador cada segundo
+      const x = setInterval(() => {
+        const ahora = new Date().getTime();
+        const diferencia = fechaObjetivo - ahora;
+
+        // Cálculos de días, horas, minutos, segundos
+        const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+        const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+        // Muestra el resultado
+        document.getElementById("contador").innerHTML =
+          `<h1>Faltan ${dias}d ${horas}h ${minutos}m ${segundos}s para Año Nuevo 🎉</h1>`;
+
+        // Cuando llega la fecha
+        if (diferencia < 0) {
+          clearInterval(x);
+          document.getElementById("contador").innerHTML = "<h1>¡Feliz Año Nuevo! 🎊</h1>";
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
